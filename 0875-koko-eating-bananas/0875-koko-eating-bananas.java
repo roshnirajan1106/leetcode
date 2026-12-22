@@ -1,15 +1,13 @@
 class Solution {
     public boolean canKokoEat(long mid, int h, int[] piles){
         long ans =0;
-        for(int i = 0; i<piles.length;i++){
-            ans += piles[i] / mid;
-            if( piles[i] % mid > 0 ) ans += 1;
+        for(int p : piles){
+            ans += (p-1 )/ mid + 1;
         }
         return ans <= h;
     }
     public int minEatingSpeed(int[] piles, int h) {
         long sum = 0;
-
         for(int i  = 0;i<piles.length;i++){
             sum += piles[i];
         }
