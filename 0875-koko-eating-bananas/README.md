@@ -51,3 +51,11 @@
 	<li><code>piles.length &lt;= h &lt;= 10<sup>9</sup></code></li>
 	<li><code>1 &lt;= piles[i] &lt;= 10<sup>9</sup></code></li>
 </ul>
+----
+for(int i = 0; i<piles.length;i++){
+            ans += piles[i] / mid;
+            if( piles[i] % mid > 0 ) ans += 1;
+        }
+instead of this - 
+	u can also write
+	(piles[i] - 1) / mid + 1;
