@@ -7,12 +7,11 @@ class Solution {
         return ans <= h;
     }
     public int minEatingSpeed(int[] piles, int h) {
-        long sum = 0;
+        long e = 0;
         for(int i  = 0;i<piles.length;i++){
-            sum += piles[i];
+            e = Math.max(e, piles[i]);
         }
         long s = 1;
-        long e = sum;
         long ans = s;
         while(s<=e){
             long mid = s + (e-s)/2;
