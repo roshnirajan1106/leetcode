@@ -11,7 +11,7 @@ class Solution {
         //include I
         res.add(candidates[i]);
         getCombinations(candidates, target, i, sum + candidates[i], res, ans);
-        res.remove(Integer.valueOf(candidates[i]));
+        res.remove(res.size() - 1);
 
         //do not include I
         getCombinations(candidates, target, i + 1, sum, res, ans);
