@@ -1,5 +1,5 @@
 class Solution {
-    public void getCombinations(int[] can, int target, int i, Set<List<Integer>> ans, List<Integer> res) {
+    public void getCombinations(int[] can, int target, int i, List<List<Integer>> ans, List<Integer> res) {
 
         if (target == 0) {
             ans.add(new ArrayList<>(res));
@@ -21,13 +21,10 @@ class Solution {
 
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         Arrays.sort(candidates);
-        Set<List<Integer>> ans = new HashSet<>();
+        List<List<Integer>> ans = new ArrayList<>();
         List<Integer> res = new ArrayList<>();
         getCombinations(candidates, target, 0, ans, res);
-        List<List<Integer>> list = new ArrayList<>();
-        for(List<Integer> l :ans){
-            list.add(l);
-        }
-        return list;
+        
+        return ans;
     }
 }
