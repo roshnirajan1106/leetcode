@@ -13,6 +13,7 @@ class Solution {
         res.add(can[i]);
         getCombinations(can, target - can[i], i + 1, ans, res);
         res.remove(res.size() - 1);
+        //instead of waiting for the duplicates to occur, remove the existence.
         int next = i + 1;
         while(next < can.length && can[i] == can[next]) next ++;
         getCombinations(can, target, next, ans, res);
