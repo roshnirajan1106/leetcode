@@ -1,15 +1,11 @@
 class Solution {
-    public void getAllSubset(int i, int[] nums, List<List<Integer>> ans, List<Integer> curr) {
-        if (i == nums.length) {
-            ans.add(new ArrayList(curr));
-            return;
+    public void getAllSubset(int start, int[] nums, List<List<Integer>> ans, List<Integer> curr) {
+        ans.add(new ArrayList<>(curr));
+        for(int i = start;i<nums.length;i++){
+            curr.add(nums[i]);
+            getAllSubset(i + 1,nums, ans, curr);
+            curr.remove(curr.size()-1);
         }
-        curr.add(nums[i]);
-        getAllSubset(i + 1, nums, ans, curr);
-        curr.remove(Integer.valueOf(nums[i]));
-
-        //not include
-        getAllSubset(i + 1, nums, ans, curr);
     }
 
     public List<List<Integer>> subsets(int[] nums) {
